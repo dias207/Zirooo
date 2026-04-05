@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03_UI_Kit | TrendyShop</title>
+    <style>
+        /* НЕГІЗГІ ҚАРІП (Figma-да бір қаріп таңдау талабы бойынша) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            /* 2-ҚАДАМ: ТҮСТЕР ПАЛИТРАСЫ (Айнымалылар ретінде) */
+            --color-primary: #000000;
+            /* Негізгі түс (Бренд, батырмалар) */
+            --color-secondary: #FF4A4A;
+            /* Қосымша түс (Акциялар, жеңілдіктер) */
+            --color-bg: #F8F9FA;
+            /* Фон түсі */
+            --color-text-main: #212529;
+            /* Негізгі мәтін түсі */
+            --color-neutral-1: #DEE2E6;
+            /* Нейтралды (Шекаралар, сызықтар) */
+            --color-neutral-2: #6C757D;
+            /* Нейтралды (Қосымша мәтін, плейсхолдер) */
+
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: #E5E5E5;
+            /* UI Kit тақтасының сыртқы фоны */
+            color: var(--color-text-main);
+            padding: 40px;
+            margin: 0;
+        }
+
+        .canvas {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            /* Figma фреймінің фоны */
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-neutral-2);
+            margin-top: 50px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--color-neutral-1);
+            padding-bottom: 5px;
+        }
+
+        /* ТҮСТЕР ПАЛИТРАСЫ БЛОГЫ */
+        .color-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .color-box {
+            width: 120px;
+            height: 80px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .color-info {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        /* 3-ҚАДАМ: ТИПОГРАФИКА */
+        .typography-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .typo-row {
+            display: flex;
+            align-items: baseline;
+            gap: 40px;
+            border-bottom: 1px dashed var(--color-neutral-1);
+            padding-bottom: 10px;
+        }
+
+        .typo-label {
+            width: 150px;
+            font-size: 12px;
+            color: var(--color-neutral-2);
+        }
+
+        .h1-style {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .h2-style {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .body-style {
+            font-size: 16px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .small-style {
+            font-size: 12px;
+            font-weight: 400;
+            margin: 0;
+            color: var(--color-neutral-2);
+        }
+
+        /* 4-ҚАДАМ: ИНТЕРФЕЙС КОМПОНЕНТТЕРІ */
+
+        /* Auto Layout (CSS-те бұл Flexbox) */
+        .component-row {
+            display: flex;
+            gap: 40px;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .component-item {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .component-label {
+            font-size: 12px;
+            color: var(--color-neutral-2);
+            font-family: monospace;
+        }
+
+        /* 1. Батырмалар (Күйлерімен) */
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease-in-out;
+            font-family: var(--font-family);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: #333333;
+            /* Үстіне апарылған (Hover) күйі */
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            background-color: #000000;
+            /* Басылған (Pressed) күйі */
+            transform: translateY(0);
+        }
+
+        .btn-disabled {
+            background-color: var(--color-neutral-1);
+            color: var(--color-neutral-2);
+            cursor: not-allowed;
+        }
+
+        /* 2. Енгізу өрісі (Input) */
+        .input-field {
+            width: 250px;
+            padding: 14px 16px;
+            border: 1px solid var(--color-neutral-1);
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: var(--font-family);
+            color: var(--color-text-main);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-field::placeholder {
+            color: var(--color-neutral-2);
+        }
+
+        .input-field:focus {
+            border-color: var(--color-primary);
+        }
+
+        /* 3. Карточка компоненті (Тауар үшін) */
+        .card {
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            border-radius: 8px;
+            background-color: #FFFFFF;
+            overflow: hidden;
+            border: 1px solid var(--color-neutral-1);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            background-color: var(--color-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-neutral-2);
+            font-size: 12px;
+        }
+
+        .card-body {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .card-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-secondary);
+        }
+
+        /* 4. Навигация */
+        /* Мобильді төменгі меню (Bottom Navigation) */
+        .bottom-nav {
+            width: 320px;
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 24px;
+            background-color: #FFFFFF;
+            border-top: 1px solid var(--color-neutral-1);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--color-neutral-2);
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            background-color: currentColor;
+            border-radius: 4px;
+            /* Иконка орнына уақытша фигура */
+        }
+
+        .nav-text {
+            font-size: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="canvas">
+        <h1>Бет: 03_UI_Kit (TrendyShop)</h1>
+
+        <div class="section-title">Түстер палитрасы</div>
+        <div class="color-grid">
+            <div class="color-swatch">
+                <div class="color-box" style="background-color: var(--color-primary);"></div>
+                <div class="color-info"><strong>Негізгі түс</strong><br>#000000</div>
+            </div>
+            <div class="color-swatch">
+                <div class="color-box" style="background-color: var(--color-secondary);"></div>
+                <div class="color-info"><strong>Қосымша түс</strong><br>#FF4A4A</div>
+            </div>
+            <div class="color-swatch">
+                <div class="color-box" style="background-color: var(--color-bg); border-color: var(--color-neutral-1);">
+                </div>
+                <div class="color-info"><strong>Фон түсі</strong><br>#F8F9FA</div>
+            </div>
+            <div class="color-swatch">
+                <div class="color-box" style="background-color: var(--color-text-main);"></div>
+                <div class="color-info"><strong>Негізгі мәтін</strong><br>#212529</div>
+            </div>
+            <div class="color-swatch">
+                <div class="color-box" style="background-color: var(--color-neutral-1);"></div>
+                <div class="color-info"><strong>Нейтралды 1</strong><br>#DEE2E6</div>
+            </div>
+            <div class="color-swatch">
+                <div class="color-box" style="background-color: var(--color-neutral-2);"></div>
+                <div class="color-info"><strong>Нейтралды 2</strong><br>#6C757D</div>
+            </div>
+        </div>
+
+        <div class="section-title">Типографика (Қаріп: Inter)</div>
+        <div class="typography-grid">
+            <div class="typo-row">
+                <div class="typo-label">Тақырып 1<br>32px, Bold</div>
+                <div class="h1-style">Күзгі топтама 2024</div>
+            </div>
+            <div class="typo-row">
+                <div class="typo-label">Тақырып 2<br>24px, Semi-bold</div>
+                <div class="h2-style">Танымал тауарлар</div>
+            </div>
+            <div class="typo-row">
+                <div class="typo-label">Негізгі мәтін<br>16px, Regular</div>
+                <div class="body-style">Бұл көйлек күнделікті киюге және ерекше кештерге өте ыңғайлы. Жоғары сапалы
+                    матадан тігілген.</div>
+            </div>
+            <div class="typo-row">
+                <div class="typo-label">Ұсақ мәтін<br>12px, Regular</div>
+                <div class="small-style">Тауар қоймада бар • Жеткізу 2-3 күн ішінде</div>
+            </div>
+        </div>
+
+        <div class="section-title">Интерфейс компоненттері</div>
+
+        <div class="component-row">
+            <div class="component-item">
+                <span class="component-label">Батырма/Негізгі (Қалыпты)</span>
+                <button class="btn btn-primary">Себетке қосу</button>
+            </div>
+            <div class="component-item">
+                <span class="component-label">Батырма/Негізгі (Hover/Апарылған)</span>
+                <button class="btn btn-primary" style="background-color: #333333; transform: translateY(-2px);">Себетке
+                    қосу</button>
+            </div>
+            <div class="component-item">
+                <span class="component-label">Батырма/Белсенді емес (Disabled)</span>
+                <button class="btn btn-disabled" disabled>Тауар жоқ</button>
+            </div>
+        </div>
+
+        <div class="component-row">
+            <div class="component-item">
+                <span class="component-label">Енгізу өрісі (Placeholder)</span>
+                <input type="text" class="input-field" placeholder="Қаланы енгізіңіз...">
+            </div>
+            <div class="component-item">
+                <span class="component-label">Енгізу өрісі (Толтырылған/Қалыпты)</span>
+                <input type="text" class="input-field" value="Алматы қ., Абай даңғылы">
+            </div>
+        </div>
+
+        <div class="component-row">
+            <div class="component-item">
+                <span class="component-label">Карточка/Базалық (Тауар)</span>
+                <div class="card">
+                    <div class="card-img">[Сурет (200x200)]</div>
+                    <div class="card-body">
+                        <p class="card-title">Классикалық пальто</p>
+                        <span class="card-price">45 000 ₸</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-item" style="margin-left: 40px;">
+                <span class="component-label">Навигация/Мобильді (Төменгі панель)</span>
+                <div class="bottom-nav">
+                    <div class="nav-item">
+                        <div class="nav-icon"></div>
+                        <span class="nav-text">Басты бет</span>
+                    </div>
+                    <div class="nav-item active">
+                        <div class="nav-icon"></div>
+                        <span class="nav-text">Каталог</span>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon"></div>
+                        <span class="nav-text">Себет</span>
+                    </div>
+                    <div class="nav-item">
+                        <div class="nav-icon"></div>
+                        <span class="nav-text">Профиль</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
